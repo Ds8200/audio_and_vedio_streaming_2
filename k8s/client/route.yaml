@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: audio-video-client
+  labels:
+    app: audio-video-client
+spec:
+  to:
+    kind: Service
+    name: audio-video-client
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

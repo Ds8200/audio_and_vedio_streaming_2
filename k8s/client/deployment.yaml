@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: audio-video-client
+  labels:
+    app: audio-video-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: audio-video-client
+  template:
+    metadata:
+      labels:
+        app: audio-video-client
+    spec:
+      containers:
+      - name: client
+        image: docker.io/danielshemesh21/audio-video-client:v2
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+          protocol: TCP
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 5
