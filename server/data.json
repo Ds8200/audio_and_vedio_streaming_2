@@ -1,9 +1,0 @@
-{
-    "type": "ice",
-    "candidate": {
-        "candidate": "candidate:3417864823 1 udp 2113937151 0b5b6780-092f-4e6f-b2b8-612c24e4fd56.local 63580 typ host generation 0 ufrag Cb06 network-cost 999",
-        "sdpMid": "1",
-        "sdpMLineIndex": 1,
-        "usernameFragment": "Cb06"
-    }
-}
