@@ -85,13 +85,18 @@ docker push <registry-url>/audio-video-server:v1
 
 #### בניית תמונת הלקוח:
 
+**חשוב**: יש להעביר את משתנה הסביבה `NEXT_PUBLIC_WS_URL` כ-build argument בזמן בניית התמונה:
+
 ```bash
 cd client
-docker build -t <registry-url>/audio-video-client:v1 .
+docker build --build-arg NEXT_PUBLIC_WS_URL=wss://<server-route-url>/ws -t <registry-url>/audio-video-client:v1 .
 docker push <registry-url>/audio-video-client:v1
 ```
 
-**הערה**: החלף `<registry-url>` בכתובת ה-Docker Registry שלך (לדוגמה: `docker.io/danielshemesh21`)
+**הערות**: 
+- החלף `<registry-url>` בכתובת ה-Docker Registry שלך (לדוגמה: `docker.io/danielshemesh21`)
+- החלף `<server-route-url>` בכתובת ה-Route של השרת ב-OpenShift (לדוגמה: `audio-video-server-daniel5121-dev.apps.rm1.0a51.p1.openshiftapps.com`)
+- אם השרת עדיין לא פרוס, תוכל לבנות את התמונה עם URL זמני ולעדכן אותו בבנייה הבאה
 
 ### שלב 2: התחברות ל-OpenShift
 
@@ -223,6 +228,23 @@ oc describe pod <pod-name>
 - ודא שה-Route של השרת נגיש
 - ודא שמשתנה הסביבה `NEXT_PUBLIC_WS_URL` מוגדר נכון עם `wss://` (לא `ws://`)
 - בדוק שהשרת רץ וזמין
+
+### בעיות עם משתנה הסביבה NEXT_PUBLIC_WS_URL בפריסה
+
+**הבעיה**: לאחר פריסה, האפליקציה עדיין משתמשת ב-URL הברירת מחדל (`ws://localhost:8000/ws`) במקום במשתנה הסביבה.
+
+**הסבר הבעיה**:
+ב-Next.js, משתנים עם `NEXT_PUBLIC_` נדרשים בזמן הבנייה (`npm run build`), לא רק בזמן הריצה. אם המשתנה לא קיים בזמן הבנייה, Next.js משתמש ב-`undefined`, ואז הקוד נופל ל-fallback `"ws://localhost:8000/ws"`.
+
+**הפתרון**:
+1. ה-Dockerfile מוגדר לקבל את `NEXT_PUBLIC_WS_URL` כ-build argument בזמן הבנייה
+2. יש להעביר את הערך כ-`--build-arg` בעת בניית התמונה:
+   ```bash
+   docker build --build-arg NEXT_PUBLIC_WS_URL=wss://<server-route-url>/ws -t <registry-url>/audio-video-client:v1 .
+   ```
+3. לאחר עדכון ה-Dockerfile, יש לבנות מחדש את התמונה עם ה-build argument, והמשתנה ייכלל בבילד
+
+**הערה**: הגדרת המשתנה רק ב-`k8s/client/deployment.yaml` (runtime) לא מספיקה - הוא חייב להיות זמין בזמן הבנייה!
 
 ### בעיות CORS
 
