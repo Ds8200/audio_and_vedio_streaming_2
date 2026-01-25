@@ -33,15 +33,23 @@
         border: 3px solid #4caf50;
 
         .videoLabel {
-            background: rgba(76, 175, 80, 0.9);
+            background: rgba(76, 175, 80, 0.7);
         }
     }
 }
 
 @media (max-width: 768px) {
     .videoWrapper.localVideo {
-        height: 80px;
-        bottom: 10px;
-        left: 10px;
+        height: 150px;
+        aspect-ratio: 9/16;
+        bottom: 15px;
+        left: 15px;
+
+        .videoLabel {
+            font-size: 11px;
+            padding: 2px 6px;
+            bottom: 4px;
+            right: 4px;
+        }
     }
 }

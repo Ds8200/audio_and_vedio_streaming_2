@@ -18,6 +18,13 @@ rooms: dict[str, list[WebSocket]] = {}
 async def websocket_endpoint(ws: WebSocket, room_id: str):
     await ws.accept()
     
+    print("rooms: ", rooms)
+    
+    if room_id in rooms and len(rooms[room_id]) >= 2:
+        await ws.close(code=1008, reason="Room is full")
+        print("Room is full")
+        return
+
     if room_id not in rooms:
         rooms[room_id] = []
 
@@ -26,12 +33,6 @@ async def websocket_endpoint(ws: WebSocket, room_id: str):
     try:
         while True:
             data = await ws.receive_text()
-            
-            # שמירת ההודעה בקובץ JSON
-            # with open("data.json", "w") as f:
-            #     json.dump(json.loads(data), f, indent=4)
-            
-            # print(data)
 
             # שליחה לכל שאר המשתמשים בחדר
             for client in rooms[room_id]:

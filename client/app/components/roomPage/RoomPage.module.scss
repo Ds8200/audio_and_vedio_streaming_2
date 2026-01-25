@@ -1,10 +1,89 @@
 .box {
     width: 100%;
     min-height: 100vh;
-    height: 100vh;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
     box-sizing: border-box;
+}
+
+/* ---------- DISCONNECTED ---------- */
+
+.disconnected {
+    width: 100%;
+    max-width: 420px;
+    min-height: 140px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 20px;
+    border-radius: 16px;
+
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.disconnectedText {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+/* ---------- LOADING ---------- */
+
+.loading {
+    width: 100%;
+    max-width: 420px;
+    min-height: 140px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 20px;
+    border-radius: 16px;
+
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.loadingText {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 500;
+    color: #ffffff;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 480px) {
+    .box {
+        padding: 12px;
+    }
+
+    .disconnected,
+    .loading {
+        min-height: 120px;
+        padding: 16px;
+        border-radius: 14px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .disconnected,
+    .loading {
+        max-width: 480px;
+    }
 }

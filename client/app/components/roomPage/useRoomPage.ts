@@ -1,6 +1,6 @@
 'use client';
 import { WS_URL } from "@/app/constanst/api";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type SignalData =
     | { type: "offer"; offer: RTCSessionDescriptionInit }
@@ -13,6 +13,9 @@ export const useRoomPage = (roomId: string) => {
 
     const pc = useRef<RTCPeerConnection | null>(null);
     const ws = useRef<WebSocket | null>(null);
+
+    const [isLoading, setIsLoading] = useState<Boolean>(true);
+    const [isWsConnected, setIsWsConnected] = useState<Boolean>(false);
 
     useEffect(() => {
         if (!WS_URL) return; // Wait for WS URL to be fetched
@@ -36,6 +39,8 @@ export const useRoomPage = (roomId: string) => {
         };
 
         ws.current.onopen = () => {
+            setIsLoading(false);
+            setIsWsConnected(true);
             console.log("WebSocket connected");
 
             const startMedia = async () => {
@@ -96,6 +101,14 @@ export const useRoomPage = (roomId: string) => {
             }
         };
 
+        ws.current.onclose = () => {
+            setIsWsConnected(false);
+            localVideo.current = null;
+            remoteVideo.current = null;
+            pc.current = null;
+            ws.current = null;
+        };
+
         // Cleanup
         return () => {
             ws.current?.close();
@@ -106,5 +119,7 @@ export const useRoomPage = (roomId: string) => {
     return {
         localVideo,
         remoteVideo,
+        isLoading,
+        isWsConnected
     };
 };
